@@ -128,7 +128,7 @@ h2{font-size:1.25em;margin:0 0 .3em}h3{font-size:1.05em;margin:0 0 .3em}
 .side{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:900px){.g3,.g2,.side{grid-template-columns:minmax(0,1fr)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:9px;padding:10px 18px;font-weight:600;cursor:pointer;min-height:44px;text-decoration:none;background:var(--teal);color:#fff}
-.btn:hover{background:var(--tealD)}.btn.o{background:var(--card);color:var(--ink);border-color:var(--line)}.btn.o:hover{background:var(--bg)}
+.btn:hover{background:var(--tealD)}.btn.o{background:var(--card);color:var(--teal);border:2px solid var(--teal);font-weight:700}.btn.o:hover{background:var(--soft)}
 .btn.d{background:var(--red)}.btn.s{padding:6px 12px;min-height:38px;font-size:.88em}.btn[disabled]{opacity:.5;cursor:not-allowed}
 .btn.l{background:none;color:var(--teal);padding:6px 4px;min-height:38px}
 label.f{display:block;font-weight:600;font-size:.88em;margin:12px 0 5px}
@@ -261,21 +261,21 @@ function seed(){
  const back=n=>iso(addBiz(T,-n));
  const users=[
   {id:'u1',user:'gerente',name:'Henry Bellido',cargo:'Gerente de Ingeniería',dept:'Gerencia de Ingeniería',role:'gerente',phone:'482',email:'hbellido@sedapar.com.pe',active:true,last:Date.now()-3*3600e3,perm:{editar:true,derivar:true,descargar:true}},
-  {id:'u2',user:'proyectista',name:'Cristian Lazado',cargo:'Ingeniero proyectista',dept:'Departamento de Estudios',role:'proyectista',phone:'731',email:'clazado@sedapar.com.pe',active:true,last:Date.now()-4*3600e3,perm:{editar:true,derivar:true,descargar:true}},
+  {id:'u2',user:'proyectista',name:'Rodrigo Lázaro',cargo:'Ingeniero proyectista',dept:'Departamento de Estudios',role:'proyectista',phone:'731',email:'rlazaro@sedapar.com.pe',active:true,last:Date.now()-4*3600e3,perm:{editar:true,derivar:true,descargar:true}},
   {id:'u3',user:'asistente',name:'Mónica Pacheco',cargo:'Asistente de gestión',dept:'Gerencia de Ingeniería',role:'asistente',phone:'915',email:'mpacheco@sedapar.com.pe',active:true,last:Date.now()-5*3600e3,perm:{editar:true,derivar:true,descargar:true}},
   {id:'u4',user:'atorres',name:'Ana Torres',cargo:'Ingeniera proyectista',dept:'Departamento de Estudios',role:'proyectista',phone:'204',email:'atorres@sedapar.com.pe',active:true,last:Date.now()-7*86400e3,perm:{editar:true,derivar:true,descargar:true}},
   {id:'u5',user:'jmedina',name:'Jorge Medina',cargo:'Supervisor de obra',dept:'Departamento de Obras',role:'consulta',phone:'356',email:'jmedina@sedapar.com.pe',active:false,last:Date.now()-80*86400e3,perm:{editar:false,derivar:false,descargar:true}}];
  const tr=(id,remit,doc,cui,asunto,resp,etapa,dias,hist)=>({id,remit,doc,cui,asunto,resp,etapa,desde:back(dias),estado:'pendiente',hist:hist.map(h=>({...h,f:back(h.d)}))});
  const tramites=[
-  tr('t1','Consorcio Agua Sur','Oficio N.º 142-2026','2456781','Remite expediente técnico para revisión de diseño hidráulico','u2','Revisión de expediente',14,[{d:16,a:'Mesa de partes registra el oficio',u:'Mesa de partes'},{d:15,a:'Asistente deriva a Gerencia',u:'Mónica Pacheco'},{d:14,a:'Gerencia deriva a Cristian Lazado para revisión',u:'Henry Bellido'}]),
+  tr('t1','Consorcio Agua Sur','Oficio N.º 142-2026','2456781','Remite expediente técnico para revisión de diseño hidráulico','u2','Revisión de expediente',14,[{d:16,a:'Mesa de partes registra el oficio',u:'Mesa de partes'},{d:15,a:'Asistente deriva a Gerencia',u:'Mónica Pacheco'},{d:14,a:'Gerencia deriva a Rodrigo Lázaro para revisión',u:'Henry Bellido'}]),
   tr('t2','Supervisión de Obras','Informe N.º 087-2026','2389045','Observaciones al trazo del colector principal','u4','Evaluación técnica',12,[{d:13,a:'Ingreso por SGD',u:'Supervisión de Obras'},{d:12,a:'Gerencia deriva a Ana Torres',u:'Henry Bellido'}]),
   tr('t3','Municipalidad de Cayma','Oficio N.º 216-2026','2510328','Solicita compatibilidad de planos del reservorio','u5','Compatibilidad de planos',8,[{d:9,a:'Mesa de partes registra el oficio',u:'Mesa de partes'},{d:8,a:'Gerencia deriva a Jorge Medina',u:'Henry Bellido'}]),
   tr('t4','Unidad de Estudios','Informe N.º 064-2026','2389045','Revisión del diseño de buzones','u3','Revisión de diseño',6,[{d:6,a:'Deriva a Mónica Pacheco',u:'Unidad de Estudios'}]),
-  tr('t5','Consorcio Agua Sur','Carta N.º 098-2026','2456781','Absuelve observaciones de metrados','u2','Validación de metrados',3,[{d:4,a:'Mesa de partes registra la carta',u:'Mesa de partes'},{d:3,a:'Gerencia deriva a Cristian Lazado',u:'Henry Bellido'}]),
+  tr('t5','Consorcio Agua Sur','Carta N.º 098-2026','2456781','Absuelve observaciones de metrados','u2','Validación de metrados',3,[{d:4,a:'Mesa de partes registra la carta',u:'Mesa de partes'},{d:3,a:'Gerencia deriva a Rodrigo Lázaro',u:'Henry Bellido'}]),
   tr('t6','Área de Operaciones','Memorando N.º 053-2026','2510328','Solicita opinión técnica sobre la línea de impulsión','u4','Opinión técnica',2,[{d:2,a:'Deriva a Ana Torres',u:'Área de Operaciones'}])];
  const D=(o)=>({id:uid(),aprobado:true,files:[],ocr:'',tram:null,...o});
  const docs=[
-  D({code:`Informe Técnico N.º 042-${Y}-GI`,tipo:'informe',title:'Memoria de cálculo hidráulico',cui:'2456781',year:Y,red:'Cristian Lazado',fmt:'digital',files:[{ext:'pdf',size:2516582},{ext:'dwg',size:9017753}],ocr:'memoria de calculo caudal de diseño 28,5 l/s tuberias pvc presion residual nodos'}),
+  D({code:`Informe Técnico N.º 042-${Y}-GI`,tipo:'informe',title:'Memoria de cálculo hidráulico',cui:'2456781',year:Y,red:'Rodrigo Lázaro',fmt:'digital',files:[{ext:'pdf',size:2516582},{ext:'dwg',size:9017753}],ocr:'memoria de calculo caudal de diseño 28,5 l/s tuberias pvc presion residual nodos'}),
   D({code:`Informe Técnico N.º 118-${Y-1}-GI`,tipo:'informe',title:'Planos de redes y conexiones domiciliarias',cui:'2456781',year:Y-1,red:'Mónica Pacheco',fmt:'digital',files:[{ext:'pdf',size:5347737},{ext:'dwg',size:12897484}],ocr:'planos de redes conexiones domiciliarias socabaya'}),
   D({code:`Informe Técnico N.º 076-${Y-2}-GI`,tipo:'informe',title:'Evaluación técnica del expediente',cui:'2456781',year:Y-2,red:'Ana Torres',fmt:'digital',files:[{ext:'pdf',size:1887437},{ext:'dwg',size:6501171}],ocr:'evaluacion tecnica expediente observaciones subsanacion'}),
   D({code:`Oficio N.º 031-${Y-2}-GI`,tipo:'oficio',title:'Remisión de observaciones al consultor',cui:'2456781',year:Y-2,red:'Mónica Pacheco',fmt:'digital',files:[{ext:'pdf',size:412000}],ocr:'remision observaciones consultor plazo'}),
@@ -287,7 +287,7 @@ function seed(){
   D({code:'EXP-2018-007',tipo:'informe',title:'Memoria descriptiva del colector',cui:'2389045',year:2018,red:'Ana Torres',fmt:'fisico',ubic:'Archivo central · Estante B-01',dig:'pendiente',hist:true}),
   D({code:'EXP-2020-022',tipo:'informe',title:'Estudio de suelos del reservorio',cui:'2510328',year:2020,red:'Jorge Medina',fmt:'fisico',ubic:'Gerencia · Archivador C-02',dig:'pendiente',hist:true}),
   D({code:'EXP-2016-003',tipo:'plano',title:'Planos de alcantarillado existente',cui:'2477310',year:2016,red:'Mónica Pacheco',fmt:'fisico',ubic:'Archivo central · Estante D-05',dig:'pendiente',hist:true}),
-  D({code:'EXP-2017-031',tipo:'informe',title:'Expediente técnico de la red',cui:'2456781',year:2017,red:'Cristian Lazado',fmt:'digital',files:[{ext:'pdf',size:6800000}],ocr:'expediente tecnico red de agua socabaya 2017 metrado presupuesto',hist:true,ubic:'Archivo central · Estante A-02',dig:'ok'}),
+  D({code:'EXP-2017-031',tipo:'informe',title:'Expediente técnico de la red',cui:'2456781',year:2017,red:'Rodrigo Lázaro',fmt:'digital',files:[{ext:'pdf',size:6800000}],ocr:'expediente tecnico red de agua socabaya 2017 metrado presupuesto',hist:true,ubic:'Archivo central · Estante A-02',dig:'ok'}),
   D({code:'EXP-2019-009',tipo:'acta',title:'Acta de entrega de obra',cui:'2389045',year:2019,red:'Ana Torres',fmt:'digital',files:[{ext:'pdf',size:950000}],ocr:'acta de entrega de obra colector cerro colorado',hist:true,ubic:'Archivo central · Estante B-02',dig:'ok'})];
  const inbox=[
   {id:uid(),remit:'Consorcio Agua Sur',doc:'Carta N.º 101-2026',cui:'2456781',asunto:'Remite valorización N.º 6 de la obra'},
@@ -301,7 +301,7 @@ function seed(){
    {id:uid(),to:'u3',t:'4 expedientes del archivo histórico están pendientes de digitalizar',at:Date.now()-7200e3,read:false,go:'historico'}],
   log:[],prefs:{},histBase:{total:122,dig:112},backup:Date.now(),test:{p:'HB',res:{}}};
 }
-const KEY='sedapar-mvp-v3';
+const KEY='sedapar-mvp-v4';
 let S;
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);if(S&&S.v===1&&S.roleperm&&S.inbox)return}}catch(e){}S=seed()}
 function save(){S.backup=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} $('#bk').innerHTML=`${ic('cloud')}Respaldo automático: hoy ${hora(S.backup)}`}
@@ -775,7 +775,7 @@ V.accesibilidad=app=>{const p=prefs();
 const TASKS={HB:['Ingresar con usuario, contraseña y código SMS','Indicar los 3 trámites con mayor demora y su responsable','Generar el reporte de demoras y descargarlo en Excel','Revisar el recorrido de un trámite con demora','Buscar antecedentes del CUI 2456781 de 2024','Quitar el permiso de edición a un usuario de Estudios'],
  RL:['Ingresar desde casa con código SMS','Buscar la memoria de cálculo de Socabaya y descargar el DWG','Ver los trámites vinculados al proyecto','Redactar un informe técnico con plantilla (CUI 2456781)','Cerrar sin guardar y recuperar el borrador','Derivar el informe e indicar la fecha límite'],
  MP:['Ingresar con código SMS','Aumentar el texto y activar el alto contraste','Buscar antecedentes de Socabaya con filtros de año y tipo','Ubicar EXP-2019-014 y solicitar su digitalización','Registrar un documento escaneado con ubicación física','Generar un memorando con plantilla y derivarlo','Eliminar un borrador y recuperarlo de la papelera']};
-const PN={HB:'Ing. Henry Bellido (gerente)',RL:'Ing. Cristian Lazado (proyectista)',MP:'Abg. Mónica Pacheco (asistente)'};
+const PN={HB:'Ing. Henry Bellido (gerente)',RL:'Ing. Rodrigo Lázaro (proyectista)',MP:'Abg. Mónica Pacheco (asistente)'};
 let testOn=false,running=null,tickT=null;
 function tr_(){const t=S.test;t.res[t.p]=t.res[t.p]||TASKS[t.p].map(()=>({ms:0,r:'',e:0,ev:[]}));return t.res[t.p]}
 function testEvent(ev,x){if(!testOn||running===null)return;const r=tr_()[running];r.ev.push(ev+(x?':'+x:''));save()}
